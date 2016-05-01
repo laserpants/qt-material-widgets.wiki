@@ -6,6 +6,7 @@
 #define TOFU_H
 
 #include <QWidget>
+#include <QScopedPointer>
 
 class TofuPrivate;
 
