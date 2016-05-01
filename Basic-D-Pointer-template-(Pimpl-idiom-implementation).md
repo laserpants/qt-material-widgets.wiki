@@ -59,7 +59,7 @@ public:
 #include "tofu_p.h"
 
 Tofu::Tofu(QWidget *parent)
-    : QAbstractTofu(parent),
+    : QWidget(parent),
       d_ptr(new TofuPrivate(this))
 {
 }
