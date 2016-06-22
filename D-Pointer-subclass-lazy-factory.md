@@ -1,3 +1,5 @@
+To avoid initialization order fiasco.
+
 Base class:
 
 ```cpp
@@ -166,7 +168,7 @@ CPrivate::~CPrivate()
 }
 
 C::C(QWidget *parent)
-    : B(&factory, parent)
+    : B(&C::factory, parent)
 {
     qDebug() << "C::C";
 }
@@ -257,7 +259,7 @@ DPrivate::~DPrivate()
 }
 
 D::D(QWidget *parent)
-    : C(&factory, parent)
+    : C(&D::factory, parent)
 {
     qDebug() << "D::D";
 }
@@ -271,4 +273,21 @@ BPrivate *D::factory(B *q)
 {
     return new DPrivate(static_cast<D *>(q));
 }
+```
+
+Output:
+
+```
+BPrivate::BPrivate
+CPrivate::CPrivate
+DPrivate::DPrivate
+B::B (protected)
+C::C (protected)
+D::D
+D::~D
+C::~C
+B::~B
+DPrivate::~DPrivate
+CPrivate::~CPrivate
+BPrivate::~BPrivate
 ```
