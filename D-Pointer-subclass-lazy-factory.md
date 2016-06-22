@@ -1,6 +1,6 @@
-To avoid initialization order fiasco.
+To avoid initialization order fiascoes.
 
-Base class:
+##### Base class:
 
 ```cpp
 // b.h
@@ -96,7 +96,7 @@ B::B(BPrivateFactory factory, QWidget *parent)
 }
 ```
 
-Subclass (1)
+##### Subclass (1)
 
 ```cpp
 // c.h
@@ -190,7 +190,7 @@ BPrivate *C::factory(B *q)
 }
 ```
 
-Subclass (2)
+##### Subclass (2)
 
 ```cpp
 // d.h
