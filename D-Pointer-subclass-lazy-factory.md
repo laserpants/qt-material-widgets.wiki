@@ -6,6 +6,7 @@ Base class:
 #define B_H
 
 #include <QWidget>
+#include <QScopedPointer>
 
 class BPrivate;
 
